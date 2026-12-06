@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI | Ersilia Model Hub</title>
+<meta name="description" content="Fetch, serve and run Ersilia Model Hub models on your own computer with the ersilia command-line tool.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23101214'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="street"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a></nav>
+
+<main class="page">
+  <header>
+    <h1>Run any model on your own computer</h1>
+    <p class="lede">The <code>ersilia</code> command-line tool fetches a model from the hub, starts it locally and runs it on your molecules. Your data stays on your machine.</p>
+  </header>
+  <section class="part split">
+    <div>
+      <h2>Install</h2>
+      <p>Ersilia is a Python package. You need Python and, to run models from ready-made images, Docker.</p>
+    </div>
+<pre><code>conda create -n ersilia python=3.10
+conda activate ersilia
+pip install ersilia</code></pre>
+  </section>
+
+  <section class="part split">
+    <div>
+      <h2>A session</h2>
+      <p>Every model has an identifier that starts with <code>eos</code>. This one, <code>eos4e40</code>, predicts broad-spectrum antibiotic activity (Stokes et al., 2020).</p>
+      <p><b>Fetch</b> downloads the model. <b>Serve</b> starts it. <b>Run</b> takes a CSV of molecules as SMILES and writes a CSV of predictions. <b>Close</b> stops it.</p>
+    </div>
+<pre><code><span class="note"># download the model, then start it</span>
+ersilia fetch eos4e40
+ersilia serve eos4e40
+
+<span class="note"># make five example molecules, then predict</span>
+ersilia example -n 5 -f my_input.csv
+ersilia run -i my_input.csv -o my_output.csv
+
+<span class="note"># stop the model</span>
+ersilia close</code></pre>
+  </section>
+
+  <section class="part split">
+    <div>
+      <h2>From Python</h2>
+      <p>The same steps are available as a Python API, so a model can sit inside a notebook or a pipeline.</p>
+    </div>
+<pre><code>from ersilia.api import Model
+
+with Model("eos3b5e") as model:
+    df = model.run("input.csv")</code></pre>
+  </section>
+
+  <section class="part">
+    <h2>What happens underneath</h2>
+    <ul>
+      <li>Each model is packaged as a Docker image under <code>ersiliaos</code> on DockerHub, built for both AMD64 and ARM64 processors.</li>
+      <li>A model can also be installed from its source code, in its own conda environment.</li>
+      <li>All models read and write the same simple format, so the commands do not change from one model to the next.</li>
+      <li>A new version of the CLI is released on the first day of every month. The current one is 0.1.65.</li>
+    </ul>
+  </section>
+
+  <section class="part">
+    <h2>Go further</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ersilia-os/ersilia">ersilia on GitHub</a></li>
+      <li><a href="https://pypi.org/project/ersilia/">ersilia on PyPI</a></li>
+      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/local-inference">Guide to local inference</a></li>
+      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/developer-docs/interfaces/command-line-interface">Command reference</a></li>
+    </ul>
+  </section>
+  
+</main>
+
+<footer class="colophon">
+  <p>Open Source for Science Fund Kickoff Meeting, 14–17 December 2026, Redwood City, California. Made by the <a href="https://ersilia.io">Ersilia Open Source Initiative</a>. Facts checked on 6 December 2026. <a href="https://github.com/ersilia-os/os4ls-kickoff-meeting">Source on GitHub</a>.</p>
+  <a href="https://os4science.org"><img src="img/os4science-fund.svg" alt="Open Source for Science Fund"></a>
+</footer>
+
+</body>
+</html>

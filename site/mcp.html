@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic MCP | Ersilia Model Hub</title>
+<meta name="description" content="An MCP server that lets AI agents search, fetch and run Ersilia Model Hub models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23101214'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="street"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a></nav>
+
+<main class="page">
+  <header>
+    <h1>Let an agent run the models</h1>
+    <p class="lede"><code>ersilia-mcp</code> is a Model Context Protocol server. It gives an AI agent the same abilities as the CLI: search the hub, fetch a model, run it and store the results.</p>
+  </header>
+  <section class="part split">
+    <div>
+      <h2>What a request looks like</h2>
+      <p>You ask a question in plain language. The agent decides which model fits, then calls the tools in order. This is the typical sequence.</p>
+    </div>
+<pre><code><span class="you">Which of the molecules in hits.csv are likely
+to be active against E. coli?</span>
+
+search_model      <span class="note">find a model for the question</span>
+fetch_model       <span class="note">download it</span>
+serve_model       <span class="note">start it</span>
+predict           <span class="note">hits.csv in, predictions.csv out</span>
+close_model       <span class="note">stop it and free resources</span></code></pre>
+  </section>
+
+  <section class="part">
+    <h2>The tools</h2>
+    <table>
+      <tr><th>Models</th><th></th></tr>
+      <tr><td><code>search_model</code></td><td>Searches the catalog by keyword</td></tr>
+      <tr><td><code>fetch_model</code></td><td>Downloads a model to the local machine</td></tr>
+      <tr><td><code>check_model_fetched</code></td><td>Reports whether a model has already been fetched</td></tr>
+      <tr><td><code>serve_model</code></td><td>Starts a fetched model so it can accept predictions</td></tr>
+      <tr><td><code>generate_inputs</code></td><td>Samples example inputs from a served model</td></tr>
+      <tr><td><code>predict</code></td><td>Runs predictions with a served model and writes a CSV</td></tr>
+      <tr><td><code>close_model</code></td><td>Stops a served model and frees its resources</td></tr>
+      <tr><td><code>delete_model</code></td><td>Deletes a fetched model from local storage</td></tr>
+    </table>
+    <table>
+      <tr><th>Isaura</th><th></th></tr>
+      <tr><td><code>inspect_isaura_cache</code></td><td>Reports how many inputs already have stored results</td></tr>
+      <tr><td><code>read_precalculations_from_isaura</code></td><td>Retrieves stored results instead of recomputing them</td></tr>
+      <tr><td><code>write_precalculations_to_isaura</code></td><td>Stores results so they can be read back later</td></tr>
+      <tr><td><code>persist_isaura_data</code></td><td>Moves a project’s results into the shared store</td></tr>
+      <tr><td><code>remove_from_isaura</code></td><td>Removes specific inputs from a model’s stored data</td></tr>
+    </table>
+  </section>
+
+  <section class="part split">
+    <div>
+      <h2>Set it up</h2>
+      <p>The server runs on your own machine and talks to the agent over standard input and output. It needs conda, Docker and git.</p>
+      <p>It has been tested mainly with Claude Code, and works with any client that supports local MCP servers. The repository includes setup guides for Claude Code and Gemini.</p>
+    </div>
+<pre><code>git clone git@github.com:ersilia-os/ersilia-mcp.git
+cd ersilia-mcp
+conda create -n ersilia-mcp python=3.12
+conda activate ersilia-mcp
+pip install poetry
+poetry config virtualenvs.create false --local
+poetry env use $(which python)
+poetry install</code></pre>
+  </section>
+
+  <section class="part split">
+    <div>
+      <h2>Skills: the procedures around the tools</h2>
+      <p>Tools let an agent run a model. Skills tell it how Ersilia does things: how to incorporate a model, review the literature, audit a set of molecules or check a repository.</p>
+      <p><code>ersilia-skills</code> is an open collection of these procedures for Claude Code.</p>
+    </div>
+<pre><code>git clone https://github.com/ersilia-os/ersilia-skills.git
+cd ersilia-skills
+bash setup.sh</code></pre>
+  </section>
+
+  <section class="part">
+    <h2>Go further</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ersilia-os/ersilia-mcp">ersilia-mcp on GitHub</a></li>
+      <li><a href="https://github.com/ersilia-os/ersilia-skills">ersilia-skills on GitHub</a></li>
+      <li><a href="https://modelcontextprotocol.io">Model Context Protocol</a></li>
+    </ul>
+  </section>
+  
+</main>
+
+<footer class="colophon">
+  <p>Open Source for Science Fund Kickoff Meeting, 14–17 December 2026, Redwood City, California. Made by the <a href="https://ersilia.io">Ersilia Open Source Initiative</a>. Facts checked on 6 December 2026. <a href="https://github.com/ersilia-os/os4ls-kickoff-meeting">Source on GitHub</a>.</p>
+  <a href="https://os4science.org"><img src="img/os4science-fund.svg" alt="Open Source for Science Fund"></a>
+</footer>
+
+</body>
+</html>

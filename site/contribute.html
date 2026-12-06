@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model contribution | Ersilia Model Hub</title>
+<meta name="description" content="How a published model becomes a tested, packaged entry in the Ersilia Model Hub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23101214'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="street"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a></nav>
+
+<main class="page">
+  <header>
+    <h1>From a paper to a model anyone can run</h1>
+    <p class="lede">Anyone can propose a model. A request starts the process; a template repository, automated tests and a release pipeline do the rest.</p>
+  </header>
+  <section class="part">
+    <h2>The ten steps</h2>
+    <ol class="steps">
+      <li><b>Choose a model</b><span>Check that the paper and its code can be packaged and are useful to the community.</span></li>
+      <li><b>Request</b><span>Open a model request issue on <code>ersilia-os/ersilia</code>. When a maintainer approves it, a new <code>eosXXXX</code> repository is created from the template.</span></li>
+      <li><b>Fill in metadata</b><span>Describe the model in <code>metadata.yml</code>: what it predicts, its inputs and outputs, the publication and the licence.</span></li>
+      <li><b>Add code</b><span>Wrap the original code in <code>main.py</code>, list dependencies in <code>install.yml</code>, and declare the output columns and example files.</span></li>
+      <li><b>Record training data</b><span>Store checkpoints and training data in S3 with <code>eosvc</code>.</span></li>
+      <li><b>Test</b><span>Run <code>ersilia test --shallow</code> on the local repository.</span></li>
+      <li><b>Reproduce</b><span>Reproduce the key metrics or outputs reported in the paper.</span></li>
+      <li><b>Optimize</b><span>Make the model faster and lighter where possible.</span></li>
+      <li><b>Open a pull request</b><span>The same shallow test runs automatically on every pull request.</span></li>
+      <li><b>Release</b><span>On merge, the pipeline uploads the model, builds and tests its Docker image, tags version 1.0.0 and marks the model as ready in the catalog.</span></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <h2>What a model repository contains</h2>
+    <table>
+      <tr><th>File</th><th>What it holds</th></tr>
+      <tr><td><code>metadata.yml</code></td><td>The description that appears in the catalog</td></tr>
+      <tr><td><code>install.yml</code></td><td>Python version and dependencies</td></tr>
+      <tr><td><code>model/framework/code/main.py</code></td><td>The code that reads molecules and writes predictions</td></tr>
+      <tr><td><code>model/framework/run.sh</code></td><td>The single entry point every model shares</td></tr>
+      <tr><td><code>model/framework/columns/run_columns.csv</code></td><td>Name, type and meaning of each output column</td></tr>
+      <tr><td><code>model/framework/examples/</code></td><td>An example input and the output it must produce</td></tr>
+      <tr><td><code>model/checkpoints/</code></td><td>Model weights</td></tr>
+    </table>
+  </section>
+
+  <section class="part">
+    <h2>With an AI agent</h2>
+    <p>Most steps have a matching skill in <code>ersilia-skills</code>. An agent does the work and a person reviews it before anything is published.</p>
+    <table>
+      <tr><th>Skill</th><th>What it does</th></tr>
+      <tr><td><code>model-incorporation-request</code></td><td>Opens the model request issue from the paper and its code</td></tr>
+      <tr><td><code>model-incorporation-metadata</code></td><td>Fills in <code>metadata.yml</code> from the publication and the source code</td></tr>
+      <tr><td><code>model-incorporation-code</code></td><td>Integrates the original model code into the template repository</td></tr>
+      <tr><td><code>model-incorporation-reproduce</code></td><td>Reproduces the paper’s key metrics or outputs</td></tr>
+      <tr><td><code>model-incorporation-pr</code></td><td>Opens the pull request after explicit approval</td></tr>
+      <tr><td><code>model-incorporation-release</code></td><td>Checks the release, the Docker image and the catalog entry after the merge</td></tr>
+    </table>
+  </section>
+
+  <section class="part">
+    <h2>Go further</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ersilia-os/ersilia/issues/new?assignees=&labels=new-model&template=model_request.yml">Request a model</a></li>
+      <li><a href="https://github.com/ersilia-os/eos-template">The model template</a></li>
+      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution">Contribution guide</a></li>
+      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution/model-incorporation-workflow">The workflow, step by step</a></li>
+    </ul>
+  </section>
+  
+</main>
+
+<footer class="colophon">
+  <p>Open Source for Science Fund Kickoff Meeting, 14–17 December 2026, Redwood City, California. Made by the <a href="https://ersilia.io">Ersilia Open Source Initiative</a>. Facts checked on 6 December 2026. <a href="https://github.com/ersilia-os/os4ls-kickoff-meeting">Source on GitHub</a>.</p>
+  <a href="https://os4science.org"><img src="img/os4science-fund.svg" alt="Open Source for Science Fund"></a>
+</footer>
+
+</body>
+</html>
