@@ -277,3 +277,8 @@ td + td { color: var(--mute); }
   font-weight: 500;
 }
 .go a:hover, .go a:focus-visible { background: var(--accent); color: var(--ink); }
+
+/* Recorded demo at the top of a page. */
+.film { margin-top: 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 1.25rem; background: var(--ink); }
+.film p { margin-top: 0.75rem; font-size: 0.88rem; color: var(--mute); max-width: none; }
