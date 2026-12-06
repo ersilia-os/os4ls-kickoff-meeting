@@ -4,12 +4,13 @@ Materials for the Open Source for Life Sciences (OS4LS) kickoff meeting.
 
 ## Website
 
-`site/` is a small static website that presents seven parts of the Ersilia Model Hub and how they connect: the catalog, the CLI, online inference, model contribution, the ecosystem (including the build pipeline and Isaura), the MCP server for AI agents, and molecule auditing.
+`site/` is Ersilia's project demo for the Open Source for Science Fund Kickoff Meeting (14–17 December 2026, Redwood City, California). It is a small static website that presents seven parts of the Ersilia Model Hub: the catalog, the CLI, online inference, model contribution, the ecosystem (including the build pipeline and Isaura), the MCP server for AI agents, and molecule auditing.
 
 It is published at <https://ersilia-os.github.io/os4ls-kickoff-meeting/>.
 
 - Plain HTML, CSS and JavaScript. There is no build step.
-- Fonts are self-hosted (Atkinson Hyperlegible, SIL Open Font License), so the site loads nothing from other hosts.
+- Fonts are self-hosted (Geist, SIL Open Font License), so the site loads nothing from other hosts.
+- `site/img/` holds the Ersilia logo and the Open Source for Science Fund logo. The fund logo belongs to the fund and was taken from <https://os4science.org>.
 - `site/examples/auditing/` holds an example report made with the `molecule-auditing` skill from [ersilia-skills](https://github.com/ersilia-os/ersilia-skills), using the example data shipped with that skill.
 
 Preview it locally:

@@ -3,97 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ersilia at the OS4LS kickoff</title>
-<meta name="description" content="Seven parts of the Ersilia Model Hub, an open-source collection of AI models for infectious disease research, and how they connect.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%2345204f'/%3E%3C/svg%3E">
+<title>Ersilia Model Hub | Open Source for Science Fund Kickoff Meeting</title>
+<meta name="description" content="Ersilia's project demo for the Open Source for Science Fund Kickoff Meeting: seven parts of the Ersilia Model Hub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23101214'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<main class="town">
-  <header class="town-head">
-    <p class="occasion">Ersilia Open Source Initiative at the Open Source for Life Sciences kickoff</p>
-    <h1>The Ersilia Model Hub, house by house</h1>
-    <p class="lede">Open-source AI models for infectious disease drug discovery. Seven parts, and the strings that tie them together.</p>
+<main class="launch">
+  <div class="marks">
+    <a href="https://ersilia.io"><img class="ersilia" src="img/ersilia.png" alt="Ersilia"></a>
+    <a href="https://os4science.org"><img class="fund" src="img/os4science-fund.svg" alt="Open Source for Science Fund"></a>
+  </div>
+
+  <header class="intro">
+    <h1>Ersilia Model Hub</h1>
+    <p class="event"><b>Open Source for Science Fund Kickoff Meeting</b>14–17 December 2026, Redwood City, California</p>
   </header>
 
-  <div class="map">
-    <svg class="threads" aria-hidden="true"></svg>
-    <ul class="houses">
-      <li data-house="catalog">
-        <a class="house" href="https://catalog.ersilia.io" target="_blank" rel="noopener">
-          <h2>Catalog</h2>
-          <p>Browse the 244 models in the hub by task, organism or disease.</p>
-          <span class="ties">Tied to the CLI, online inference and model contribution.</span>
-          <span class="does">Open catalog.ersilia.io</span>
-        </a>
-      </li>
-      <li data-house="cli">
-        <a class="house" href="cli.html">
-          <h2>CLI</h2>
-          <p>Fetch any model and run it on your own computer with four commands.</p>
-          <span class="ties">Tied to the catalog, the MCP server and Isaura.</span>
-          <span class="does">See a session</span>
-        </a>
-      </li>
-      <li data-house="hub">
-        <a class="house" href="https://hub.ersilia.io" target="_blank" rel="noopener">
-          <h2>Online inference</h2>
-          <p>Upload molecules in the browser and download predictions. No installation.</p>
-          <span class="ties">Tied to the catalog.</span>
-          <span class="does">Open hub.ersilia.io</span>
-        </a>
-      </li>
-      <li data-house="contribute">
-        <a class="house" href="contribute.html">
-          <h2>Model contribution</h2>
-          <p>How a published model becomes a tested, packaged entry in the hub.</p>
-          <span class="ties">Tied to the catalog and the build pipeline.</span>
-          <span class="does">See the ten steps</span>
-        </a>
-      </li>
-      <li data-house="ecosystem">
-        <a class="house" href="ecosystem.html">
-          <h2>Ecosystem</h2>
-          <p>The repositories, the build and test pipeline, and Isaura, the store of precalculated results.</p>
-          <span class="ties">Tied to model contribution, the CLI and the MCP server.</span>
-          <span class="does">See how it fits together</span>
-        </a>
-      </li>
-      <li data-house="mcp">
-        <a class="house" href="mcp.html">
-          <h2>Agentic MCP</h2>
-          <p>Let an AI agent search, fetch and run models through the Model Context Protocol.</p>
-          <span class="ties">Tied to the CLI, Isaura and molecule auditing.</span>
-          <span class="does">See the tools</span>
-        </a>
-      </li>
-      <li data-house="auditing">
-        <a class="house" href="auditing.html">
-          <h2>Molecule auditing</h2>
-          <p>Turn a table of predictions into a report a chemist can read and filter.</p>
-          <span class="ties">Tied to the MCP server.</span>
-          <span class="does">See an example report</span>
-        </a>
-      </li>
-    </ul>
-  </div>
-
-  <div class="legend">
-    <ul class="key" aria-label="What the strings mean">
-      <li><svg aria-hidden="true"><line x1="2" y1="6" x2="52" y2="6" stroke="#45204f"/></svg>uses</li>
-      <li><svg aria-hidden="true"><line x1="2" y1="6" x2="52" y2="6" stroke="#1f8a5b" stroke-dasharray="11 8"/></svg>feeds</li>
-      <li><svg aria-hidden="true"><line x1="2" y1="6" x2="52" y2="6" stroke="#d9930d" stroke-dasharray="1 8" stroke-width="4"/></svg>produces</li>
-    </ul>
-    <p>In Italo Calvino’s <cite>Invisible Cities</cite>, the people of Ersilia stretch strings between their houses to mark how they relate. We borrowed the name, and here the habit.</p>
-  </div>
+  <ul class="tiles">
+    <li><a class="tile" href="https://catalog.ersilia.io" target="_blank" rel="noopener"><h2>Catalog</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+    <li><a class="tile" href="cli.html"><h2>CLI</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+    <li><a class="tile" href="https://hub.ersilia.io" target="_blank" rel="noopener"><h2>Online inference</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+    <li><a class="tile" href="contribute.html"><h2>Model contribution</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+    <li class="wide"><a class="tile" href="ecosystem.html"><h2>Ecosystem</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+    <li><a class="tile" href="mcp.html"><h2>Agentic MCP</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+    <li><a class="tile" href="auditing.html"><h2>Molecule auditing</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+  </ul>
 </main>
 
-<footer class="colophon">
-  Made by the <a href="https://ersilia.io">Ersilia Open Source Initiative</a>, a non-profit supporting infectious disease research in the Global South.
-  Model count read on 6 December 2026. <a href="https://github.com/ersilia-os/os4ls-kickoff-meeting">Source on GitHub</a>.
-</footer>
-
-<script src="js/threads.js"></script>
 </body>
 </html>
