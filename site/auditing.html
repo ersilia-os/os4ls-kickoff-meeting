@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecule auditing | Ersilia at the OS4LS kickoff</title>
+<meta name="description" content="An agent skill that turns a table of model predictions into an interactive report of candidate molecules.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%2345204f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="street" aria-label="The seven parts"><ul>
+  <li><a class="home" href="index.html">All seven</a></li>
+  <li><a class="away" href="https://catalog.ersilia.io" target="_blank" rel="noopener">Catalog</a></li>
+  <li><a href="cli.html">CLI</a></li>
+  <li><a class="away" href="https://hub.ersilia.io" target="_blank" rel="noopener">Online inference</a></li>
+  <li><a href="contribute.html">Model contribution</a></li>
+  <li><a href="ecosystem.html">Ecosystem</a></li>
+  <li><a href="mcp.html">Agentic MCP</a></li>
+  <li><a aria-current="page" href="auditing.html">Molecule auditing</a></li>
+</ul></nav>
+
+<main class="page">
+  <header>
+    <h1>From a table of predictions to a report a chemist can use</h1>
+    <p class="lede">Running models produces columns of numbers. The <code>molecule-auditing</code> skill works with a researcher to turn them into a shortlist and an interactive report.</p>
+  </header>
+  <section class="part split">
+    <div>
+      <h2>What goes in</h2>
+      <p>A table of molecules with one column per prediction. Columns that come from the hub are named after the model that made them, such as <code>inhibition_50um.eos4e40</code>, so the skill can look up what each one means.</p>
+    </div>
+    <div>
+      <h2>What comes out</h2>
+      <p>A shortlist as a CSV file, and a single HTML file that opens in any browser. The report draws each structure, colours the scores, and lets a chemist filter, sort, select and export without installing anything.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>An example report</h2>
+    <p>We ran the skill on 999 drug molecules scored with two hub models: <code>eos4e40</code> for antibiotic activity against <i>E. coli</i> and <code>eos7m30</code> for absorption and toxicity. The report keeps the 71 highest-scoring molecules under 900 daltons. Try the sliders and the Legend tab.</p>
+    <figure class="figure frame">
+      <iframe src="examples/auditing/selection_visualizer.html" title="Example molecule auditing report" loading="lazy"></iframe>
+    </figure>
+    <ul class="links" style="margin-top:1rem">
+      <li><a href="examples/auditing/selection_visualizer.html">Open the report full screen</a></li>
+      <li><a href="examples/auditing/selection_table.csv">Download the shortlist (CSV)</a></li>
+    </ul>
+    <p style="margin-top:1rem">These are model predictions, not measurements. The cut-offs in this example are illustrative.</p>
+  </section>
+
+  <section class="part">
+    <h2>How a session goes</h2>
+    <ol class="steps">
+      <li><b>Read the columns</b><span>The agent works out what each column means, fetching model descriptions from the hub and asking you about the rest.</span></li>
+      <li><b>Shape the shortlist</b><span>Together you choose which columns to keep, what counts as a pass, and which structural filters to apply.</span></li>
+      <li><b>Review the report</b><span>The agent builds the report. You ask for changes and it rebuilds.</span></li>
+      <li><b>Add a one-line verdict</b><span>Optionally, the agent writes one sentence per molecule: what makes it interesting and what is wrong with it.</span></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <h2>Go further</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ersilia-os/ersilia-skills/tree/main/skills/molecule-auditing" target="_blank" rel="noopener">The molecule-auditing skill</a></li>
+      <li><a href="https://github.com/ersilia-os/ersilia-skills" target="_blank" rel="noopener">ersilia-skills on GitHub</a></li>
+    </ul>
+  </section>
+  <nav class="onward" aria-label="Previous and next"><span>Before: <a href="mcp.html">Agentic MCP</a></span><span><a href="index.html">Back to all seven</a></span></nav>
+</main>
+
+<footer class="colophon">
+  Made by the <a href="https://ersilia.io">Ersilia Open Source Initiative</a>, a non-profit supporting infectious disease research in the Global South.
+  Facts checked against the public repositories on 6 December 2026. <a href="https://github.com/ersilia-os/os4ls-kickoff-meeting">Source on GitHub</a>.
+</footer>
+
+</body>
+</html>

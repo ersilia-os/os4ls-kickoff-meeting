@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem | Ersilia at the OS4LS kickoff</title>
+<meta name="description" content="The repositories, build and test pipeline, and precalculation store behind the Ersilia Model Hub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%2345204f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="street" aria-label="The seven parts"><ul>
+  <li><a class="home" href="index.html">All seven</a></li>
+  <li><a class="away" href="https://catalog.ersilia.io" target="_blank" rel="noopener">Catalog</a></li>
+  <li><a href="cli.html">CLI</a></li>
+  <li><a class="away" href="https://hub.ersilia.io" target="_blank" rel="noopener">Online inference</a></li>
+  <li><a href="contribute.html">Model contribution</a></li>
+  <li><a aria-current="page" href="ecosystem.html">Ecosystem</a></li>
+  <li><a href="mcp.html">Agentic MCP</a></li>
+  <li><a href="auditing.html">Molecule auditing</a></li>
+</ul></nav>
+
+<main class="page">
+  <header>
+    <h1>How the pieces fit together</h1>
+    <p class="lede">Each model lives in its own repository. Automated checks package it, test it and publish it to four stores, and people reach it in four ways.</p>
+  </header>
+  <section class="part">
+    <h2>From one repository to four ways in</h2>
+    <figure class="figure">
+<svg class="dia" viewBox="0 0 1130 540" role="img" aria-labelledby="dia-title">
+<title id="dia-title">A model repository passes automated checks, is stored in four places, and is reached through four entry points. Isaura keeps precalculated results for the CLI and the MCP server.</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="h" x="20" y="34">A model</text>
+<text class="h" x="300" y="34">Automated checks</text>
+<text class="h" x="580" y="34">Where models are kept</text>
+<text class="h" x="860" y="34">How people reach them</text>
+<rect x="20" y="56" width="240" height="64" rx="3"/><text class="t" x="34" y="83">eosXXXX repository</text><text class="s" x="34" y="103">created from eos-template</text>
+<rect x="20" y="146" width="240" height="64" rx="3"/><text class="t" x="34" y="173">eosvc</text><text class="s" x="34" y="193">sends large files to S3</text>
+<rect x="300" y="56" width="240" height="64" rx="3"/><text class="t" x="314" y="83">Test on pull request</text><text class="s" x="314" y="103">ersilia test --shallow</text>
+<rect x="300" y="146" width="240" height="64" rx="3"/><text class="t" x="314" y="173">Upload on merge</text><text class="s" x="314" y="193">packaged with ersilia-pack</text>
+<rect x="300" y="236" width="240" height="64" rx="3"/><text class="t" x="314" y="263">Test the image</text><text class="s" x="314" y="283">ersilia test --deep</text>
+<rect x="300" y="326" width="240" height="64" rx="3"/><text class="t" x="314" y="353">Release</text><text class="s" x="314" y="373">version tag, marked as ready</text>
+<rect x="580" y="56" width="240" height="64" rx="3"/><text class="t" x="594" y="83">GitHub</text><text class="s" x="594" y="103">source, one repository per model</text>
+<rect x="580" y="146" width="240" height="64" rx="3"/><text class="t" x="594" y="173">S3</text><text class="s" x="594" y="193">model files and catalog data</text>
+<rect x="580" y="236" width="240" height="64" rx="3"/><text class="t" x="594" y="263">DockerHub</text><text class="s" x="594" y="283">images for AMD64 and ARM64</text>
+<rect x="580" y="326" width="240" height="64" rx="3"/><text class="t" x="594" y="353">Apptainer</text><text class="s" x="594" y="373">images for computing clusters</text>
+<rect x="860" y="56" width="240" height="64" rx="3"/><text class="t" x="874" y="83">Catalog</text><text class="s" x="874" y="103">browse and search</text>
+<rect x="860" y="146" width="240" height="64" rx="3"/><text class="t" x="874" y="173">CLI</text><text class="s" x="874" y="193">run on your computer</text>
+<rect x="860" y="236" width="240" height="64" rx="3"/><text class="t" x="874" y="263">Online inference</text><text class="s" x="874" y="283">run in the browser</text>
+<rect x="860" y="326" width="240" height="64" rx="3"/><text class="t" x="874" y="353">MCP server</text><text class="s" x="874" y="373">run through an AI agent</text>
+<path class="flow" marker-end="url(#tip)" d="M420,120 V144"/>
+<path class="flow" marker-end="url(#tip)" d="M420,210 V234"/>
+<path class="flow" marker-end="url(#tip)" d="M420,300 V324"/>
+<path class="flow" marker-end="url(#tip)" d="M262,88 H298"/>
+<path class="flow" marker-end="url(#tip)" d="M542,88 H578"/>
+<path class="flow" marker-end="url(#tip)" d="M822,88 H858"/>
+<rect x="580" y="450" width="520" height="72" rx="3"/><text class="t" x="594" y="479">Isaura</text><text class="s" x="594" y="501">precalculated results: computed once, stored, and read back instead of recomputed</text>
+<path class="feed" d="M980,390 V450"/>
+<path class="feed" d="M1100,178 H1116 V486 H1100"/>
+</svg>
+    </figure>
+  </section>
+
+  <section class="part">
+    <h2>The build and test pipeline</h2>
+    <p>Every model repository carries the same GitHub Actions workflows. Nothing reaches the hub by hand.</p>
+    <table>
+      <tr><th>Workflow</th><th>When it runs</th><th>What it does</th></tr>
+      <tr><td><code>test-model-pr.yml</code></td><td>Every pull request</td><td>Runs the shallow test on the proposed model</td></tr>
+      <tr><td><code>upload-model.yml</code></td><td>Merge to main</td><td>Tests from source, updates the metadata, uploads the model to S3 and builds its Docker images</td></tr>
+      <tr><td><code>test-model-image.yml</code></td><td>After the upload</td><td>Runs the deep test on the image, then tags it as latest and updates the catalog</td></tr>
+      <tr><td><code>retag-release-docker.yml</code></td><td>Every release</td><td>Tags the Docker image with the release version</td></tr>
+    </table>
+  </section>
+
+  <section class="part split">
+    <div>
+      <h2>Isaura, the precalculation store</h2>
+      <p>Running a model on a large library takes time and computing power that many laboratories do not have. Isaura stores model outputs permanently, organised by model and version, so a result is computed once and then read back.</p>
+      <p>Public precalculations are free to use. The CLI and the MCP server can both read from and write to the store.</p>
+    </div>
+<pre><code><span class="note"># start a local store</span>
+isaura engine --start
+
+<span class="note"># keep the results of a run</span>
+isaura write -i out.csv -m eos8a4x -v v1 -pn myproject
+
+<span class="note"># read them back later</span>
+isaura read -i inputs.csv -m eos8a4x -pn myproject -o outputs.csv</code></pre>
+  </section>
+
+  <section class="part">
+    <h2>The repositories</h2>
+    <table>
+      <tr><th>Repository</th><th>Role</th></tr>
+      <tr><td><a href="https://github.com/ersilia-os/ersilia">ersilia</a></td><td>The CLI and Python package</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/eos-template">eos-template</a></td><td>The template every model repository starts from</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/ersilia-model-workflows">ersilia-model-workflows</a></td><td>The shared workflows that model repositories call</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/ersilia-pack">ersilia-pack</a></td><td>Packages a model as a web service inside a Docker image</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/eosvc">eosvc</a></td><td>Keeps large files, such as checkpoints and training data, in S3</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/isaura">isaura</a></td><td>The precalculation store</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/ersilia-hub">ersilia-hub</a></td><td>Online inference</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/ersilia-mcp">ersilia-mcp</a></td><td>The MCP server for AI agents</td></tr>
+      <tr><td><a href="https://github.com/ersilia-os/ersilia-skills">ersilia-skills</a></td><td>Skills that teach an agent Ersilia’s procedures</td></tr>
+    </table>
+  </section>
+
+  <section class="part">
+    <h2>Go further</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ersilia-os" target="_blank" rel="noopener">All repositories</a></li>
+      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/developer-docs/data-storage/precalculation-store" target="_blank" rel="noopener">Isaura documentation</a></li>
+      <li><a href="https://ersilia.gitbook.io/ersilia-book" target="_blank" rel="noopener">The Ersilia Book</a></li>
+      <li><a href="https://ersilia-os.github.io/ersilia-stats/" target="_blank" rel="noopener">Statistics</a></li>
+    </ul>
+  </section>
+  <nav class="onward" aria-label="Previous and next"><span>Before: <a href="contribute.html">Model contribution</a></span><span>Next: <a href="mcp.html">Agentic MCP</a></span></nav>
+</main>
+
+<footer class="colophon">
+  Made by the <a href="https://ersilia.io">Ersilia Open Source Initiative</a>, a non-profit supporting infectious disease research in the Global South.
+  Facts checked against the public repositories on 6 December 2026. <a href="https://github.com/ersilia-os/os4ls-kickoff-meeting">Source on GitHub</a>.
+</footer>
+
+</body>
+</html>
