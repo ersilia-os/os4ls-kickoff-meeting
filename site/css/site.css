@@ -65,7 +65,7 @@ h1, h2, h3, p { margin: 0; }
 
 .intro { display: grid; gap: 0.75rem 3rem; align-items: end; }
 .intro h1 {
-  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  font-size: clamp(2.4rem, 5.3vw, 5.4rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;
