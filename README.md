@@ -13,6 +13,8 @@ It is published at <https://ersilia-os.github.io/os4ls-kickoff-meeting/>.
 - `site/img/` holds the Ersilia logo and the Open Source for Science Fund logo. The fund logo belongs to the fund and was taken from <https://os4science.org>.
 - `site/examples/auditing/` holds an example report made with the `molecule-auditing` skill from [ersilia-skills](https://github.com/ersilia-os/ersilia-skills), using the example data shipped with that skill.
 
+- `site/video/cli.mp4` is a recording of a real `ersilia` session. It was made with [VHS](https://github.com/charmbracelet/vhs) from `recordings/cli.tape`; run `vhs recordings/cli.tape` with Docker running to record it again.
+
 Preview it locally:
 
 ```bash
