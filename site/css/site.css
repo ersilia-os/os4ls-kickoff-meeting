@@ -129,24 +129,32 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- Detail pages ---------- */
 
-.street { border-bottom: 1px solid var(--rule); }
-.street ul {
-  list-style: none;
-  margin: 0;
-  padding: 0.9rem var(--edge);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 1.5rem;
-  font-size: 0.88rem;
-  color: var(--mute);
+.street {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.75rem var(--edge);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
 }
-.street a { text-decoration: none; }
-.street a:hover { color: var(--ink); }
-.street .home { display: block; margin-right: 1rem; }
-.street .home img { display: block; height: 1.5rem; width: auto; }
-.street [aria-current="page"] { color: var(--ink); font-weight: 500; }
-.away::after { content: " \2197"; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem 0.5rem 0.8rem;
+  border-radius: 999px;
+  background: var(--tile);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.18s, color 0.18s;
+}
+.back svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.back:hover, .back:focus-visible { background: var(--ink); color: #fff; }
+
+/* A live site shown under the back button. */
+.framed { height: 100dvh; display: flex; flex-direction: column; }
+.framed .street { position: static; }
+.live { flex: 1; width: 100%; border: 0; }
 
 .page {
   max-width: 66rem;
@@ -241,18 +249,6 @@ td + td { color: var(--mute); }
   transition: background-color 0.18s, color 0.18s;
 }
 .links a:hover { background: var(--ink); color: #fff; }
-
-.onward {
-  margin-top: 4.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  color: var(--mute);
-}
-.onward a { color: var(--ink); font-weight: 500; }
 
 .colophon {
   padding: 1.5rem var(--edge) 2.5rem;
