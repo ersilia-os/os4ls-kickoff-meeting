@@ -12,7 +12,7 @@ Set PlaybackSpeed 1.5
 Set Theme { "name": "demo", "black": "#101214", "red": "#f87248", "green": "#7fd49b", "yellow": "#f2c36b", "blue": "#8ab4f8", "magenta": "#c9a0dc", "cyan": "#7fd4d4", "white": "#f2f2f0", "brightBlack": "#8b9095", "brightRed": "#f87248", "brightGreen": "#7fd49b", "brightYellow": "#f2c36b", "brightBlue": "#8ab4f8", "brightMagenta": "#c9a0dc", "brightCyan": "#7fd4d4", "brightWhite": "#ffffff", "background": "#101214", "foreground": "#f2f2f0", "selection": "#3a3d40", "cursor": "#f87248" }
 
 Hide
-Type "conda activate ersilia; cd \"$(mktemp -d)\"; PS1='$ '; ersilia delete eos4e40 >/dev/null 2>&1; clear"
+Type `conda activate ersilia; cd $(mktemp -d); PS1='$ '; ersilia delete eos4e40 >/dev/null 2>&1; clear`
 Enter
 Sleep 8s
 Show
