@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agents | Ersilia Model Hub demo</title>
-<meta name="description" content="An MCP server that lets AI agents search, fetch and run Ersilia Model Hub models.">
+<meta name="description" content="How AI agents work with the Ersilia Model Hub: an MCP server to search, fetch and run models, and skills that teach them Ersilia’s procedures.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23101214'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -15,7 +15,7 @@
 <main class="page">
   <header>
     <h1>Let an agent run the models</h1>
-    <p class="lede"><code>ersilia-mcp</code> is a Model Context Protocol server. It gives an AI agent the same abilities as the CLI: search the hub, fetch a model, run it and store the results.</p>
+    <p class="lede">An AI agent can work with the hub on your behalf. <code>ersilia-mcp</code>, a Model Context Protocol server, gives it the same abilities as the CLI: search the hub, fetch a model, run it and store the results. <code>ersilia-skills</code> teaches it how Ersilia does things.</p>
   </header>
   <section class="part split">
     <div>
@@ -33,7 +33,7 @@ close_model       <span class="note">stop it and free resources</span></code></p
   </section>
 
   <section class="part">
-    <h2>The tools</h2>
+    <h2>The tools an agent can call</h2>
     <table>
       <tr><th>Models</th><th></th></tr>
       <tr><td><code>search_model</code></td><td>Searches the catalog by keyword</td></tr>
@@ -46,7 +46,7 @@ close_model       <span class="note">stop it and free resources</span></code></p
       <tr><td><code>delete_model</code></td><td>Deletes a fetched model from local storage</td></tr>
     </table>
     <table>
-      <tr><th>Isaura</th><th></th></tr>
+      <tr><th>Calculations store (Isaura)</th><th></th></tr>
       <tr><td><code>inspect_isaura_cache</code></td><td>Reports how many inputs already have stored results</td></tr>
       <tr><td><code>read_precalculations_from_isaura</code></td><td>Retrieves stored results instead of recomputing them</td></tr>
       <tr><td><code>write_precalculations_to_isaura</code></td><td>Stores results so they can be read back later</td></tr>
@@ -57,7 +57,7 @@ close_model       <span class="note">stop it and free resources</span></code></p
 
   <section class="part split">
     <div>
-      <h2>Set it up</h2>
+      <h2>Set up the MCP server</h2>
       <p>The server runs on your own machine and talks to the agent over standard input and output. It needs conda, Docker and git.</p>
       <p>It has been tested mainly with Claude Code, and works with any client that supports local MCP servers. The repository includes setup guides for Claude Code and Gemini.</p>
     </div>
@@ -73,7 +73,7 @@ poetry install</code></pre>
 
   <section class="part split">
     <div>
-      <h2>Skills: the procedures around the tools</h2>
+      <h2>Skills: the procedures an agent follows</h2>
       <p>Tools let an agent run a model. Skills tell it how Ersilia does things: how to incorporate a model, review the literature, audit a set of molecules or check a repository.</p>
       <p><code>ersilia-skills</code> is an open collection of these procedures for Claude Code.</p>
     </div>
