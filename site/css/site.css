@@ -178,6 +178,7 @@ h1, h2, h3, p { margin: 0; }
 
 .split { display: grid; gap: 1.5rem 3rem; }
 @media (min-width: 56rem) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
+@media (min-width: 56rem) { .split.fit-code { grid-template-columns: minmax(0, 1fr) max-content; } }
 
 code { font-family: var(--code); font-size: 0.9em; }
 :not(pre) > code { background: var(--tile); border-radius: 0.35rem; padding: 0.1em 0.4em; white-space: nowrap; }
@@ -211,6 +212,7 @@ pre .you { color: var(--accent); }
 .steps b { font-weight: 500; }
 .steps span { color: var(--mute); }
 .steps code { white-space: normal; }
+.figure + .steps { margin-top: 1.5rem; }
 @media (max-width: 40rem) { .steps li { grid-template-columns: 2rem 1fr; } .steps li span { grid-column: 2; } }
 
 table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.95rem; }
