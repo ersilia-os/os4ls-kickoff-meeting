@@ -66,22 +66,6 @@
     </table>
   </section>
 
-  <section class="part split">
-    <div>
-      <h2>Isaura, the precalculation store</h2>
-      <p>Running a model on a large library takes time and computing power that many laboratories do not have. Isaura stores model outputs permanently, organised by model and version, so a result is computed once and then read back.</p>
-      <p>Public precalculations are free to use. The CLI and the MCP server can both read from and write to the store.</p>
-    </div>
-<pre><code><span class="note"># start a local store</span>
-isaura engine --start
-
-<span class="note"># keep the results of a run</span>
-isaura write -i out.csv -m eos8a4x -v v1 -pn myproject
-
-<span class="note"># read them back later</span>
-isaura read -i inputs.csv -m eos8a4x -pn myproject -o outputs.csv</code></pre>
-  </section>
-
   <section class="part">
     <h2>The repositories</h2>
     <table>
@@ -102,7 +86,6 @@ isaura read -i inputs.csv -m eos8a4x -pn myproject -o outputs.csv</code></pre>
     <h2>Go further</h2>
     <ul class="links">
       <li><a href="https://github.com/ersilia-os">All repositories</a></li>
-      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/developer-docs/data-storage/precalculation-store">Isaura documentation</a></li>
       <li><a href="https://ersilia.gitbook.io/ersilia-book">The Ersilia Book</a></li>
       <li><a href="https://ersilia-os.github.io/ersilia-stats/">Statistics</a></li>
     </ul>
