@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precalculations store | Ersilia Model Hub demo</title>
+<meta name="description" content="Isaura, the precalculation store of the Ersilia Model Hub: model results computed once, stored, and read back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23101214'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="street"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a></nav>
+
+<main class="page">
+  <header>
+    <h1>Compute a result once, then read it back</h1>
+    <p class="lede">Isaura is the precalculation store of the Ersilia Model Hub. It keeps model outputs permanently, so nobody has to run the same model on the same molecule twice.</p>
+  </header>
+  <section class="part split">
+    <div>
+      <h2>Why it matters</h2>
+      <p>Running a model on a large library takes time and computing power that many laboratories do not have. A stored result comes back at once, whatever the computer or the connection.</p>
+      <p>Public precalculations are free to use.</p>
+    </div>
+    <div>
+      <h2>How it is organised</h2>
+      <p>Results are filed by model, then by version, then by project. A project is a working area, public or private, where results wait before they join the shared store.</p>
+      <p>The files sit in S3-compatible object storage, and a query engine built on DuckDB finds the rows for the molecules you ask about.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>From a run to the shared store</h2>
+    <ol class="steps">
+      <li><b>Write</b><span>Save the output of a model run in a local project.</span></li>
+      <li><b>Persist</b><span>Move the project’s results into the public or the private store, following the project’s access setting.</span></li>
+      <li><b>Push</b><span>Send them to the cloud, where others can reach them.</span></li>
+      <li><b>Pull and read</b><span>Anyone downloads the results for their molecules and reads them back, with no model to run.</span></li>
+    </ol>
+  </section>
+
+  <section class="part split">
+    <div>
+      <h2>On the command line</h2>
+      <p>Isaura has its own CLI and a Python API. The Ersilia CLI and the MCP server can both read from and write to the store, so results are reused without extra steps.</p>
+      <p>Before a long run, <code>isaura inspect</code> reports which of your molecules already have stored results.</p>
+    </div>
+<pre><code><span class="note"># start a local store</span>
+isaura engine --start
+
+<span class="note"># keep the results of a run</span>
+isaura write -i out.csv -m eos8a4x -v v1 -pn myproject
+
+<span class="note"># read them back later</span>
+isaura read -i inputs.csv -m eos8a4x -pn myproject -o outputs.csv
+
+<span class="note"># fetch public results from the cloud</span>
+isaura pull -i inputs.csv -m eos8a4x -pn isaura-public</code></pre>
+  </section>
+
+  <section class="part">
+    <h2>Go further</h2>
+    <ul class="links">
+      <li><a href="https://github.com/ersilia-os/isaura">isaura on GitHub</a></li>
+      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/developer-docs/data-storage/precalculation-store">Isaura documentation</a></li>
+    </ul>
+  </section>
+  
+</main>
+
+<footer class="colophon">
+  <p>Open Source for Science Fund Kickoff Meeting, 14–17 December 2026, Redwood City, California. Made by the <a href="https://ersilia.io">Ersilia Open Source Initiative</a>. Facts checked on 9 December 2026. <a href="https://github.com/ersilia-os/os4ls-kickoff-meeting">Source on GitHub</a>.</p>
+  <a href="https://os4science.org"><img src="img/os4science-fund.svg" alt="Open Source for Science Fund"></a>
+</footer>
+
+</body>
+</html>
