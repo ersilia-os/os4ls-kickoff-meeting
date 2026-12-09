@@ -4,7 +4,7 @@ Materials for the Open Source for Life Sciences (OS4LS) kickoff meeting.
 
 ## Website
 
-`site/` is Ersilia's project demo for the Open Source for Science Fund Kickoff Meeting (14–17 December 2026, Redwood City, California). It is a small static website that presents eight parts of the Ersilia Model Hub: the catalog, the CLI, online inference, sharing results (molecule auditing), the ecosystem (including the build pipeline), model contribution, the precalculations store (Isaura), and the MCP server for AI agents.
+`site/` is Ersilia's project demo for the Open Source for Science Fund Kickoff Meeting (14–17 December 2026, Redwood City, California). It is a small static website that presents eight parts of the Ersilia Model Hub: the catalog, the CLI, online inference, sharing results (molecule auditing), the ecosystem (including the build pipeline), model contribution, the calculations store (Isaura), and the MCP server for AI agents.
 
 It is published at <https://ersilia-os.github.io/os4ls-kickoff-meeting/>.
 
