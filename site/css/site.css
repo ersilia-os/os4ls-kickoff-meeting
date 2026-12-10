@@ -114,6 +114,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .tile:hover, .tile:focus-visible { background: var(--ink); color: #fff; }
 .tile:hover svg, .tile:focus-visible svg { opacity: 1; transform: translate(2px, -2px); }
+.tile-fund:hover, .tile-fund:focus-visible { background: #fb8f76; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .tile, .tile svg { transition: none; } }
 
 @media (min-width: 52rem) {

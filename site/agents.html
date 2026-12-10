@@ -17,6 +17,13 @@
     <h1>Let an agent run the models</h1>
     <p class="lede">An AI agent can work with the hub on your behalf. <code>ersilia-mcp</code>, a Model Context Protocol server, gives it the same abilities as the CLI: search the hub, fetch a model, run it and store the results. <code>ersilia-skills</code> teaches it how Ersilia does things.</p>
   </header>
+  <section class="part film">
+    <video controls muted playsinline preload="metadata" poster="video/agents.jpg">
+      <source src="video/agents.mp4" type="video/mp4">
+    </video>
+    <p>A real session, played at about three times its speed. Asked to predict antimalarial activity for three molecules, Claude Code searches the hub through <code>ersilia-mcp</code>, chooses a model, fetches, serves and runs it, and explains the predictions.</p>
+  </section>
+
   <section class="part split">
     <div>
       <h2>What a request looks like</h2>
@@ -30,29 +37,6 @@ fetch_model       <span class="note">download it</span>
 serve_model       <span class="note">start it</span>
 predict           <span class="note">hits.csv in, predictions.csv out</span>
 close_model       <span class="note">stop it and free resources</span></code></pre>
-  </section>
-
-  <section class="part">
-    <h2>The tools an agent can call</h2>
-    <table>
-      <tr><th>Models</th><th></th></tr>
-      <tr><td><code>search_model</code></td><td>Searches the catalog by keyword</td></tr>
-      <tr><td><code>fetch_model</code></td><td>Downloads a model to the local machine</td></tr>
-      <tr><td><code>check_model_fetched</code></td><td>Reports whether a model has already been fetched</td></tr>
-      <tr><td><code>serve_model</code></td><td>Starts a fetched model so it can accept predictions</td></tr>
-      <tr><td><code>generate_inputs</code></td><td>Samples example inputs from a served model</td></tr>
-      <tr><td><code>predict</code></td><td>Runs predictions with a served model and writes a CSV</td></tr>
-      <tr><td><code>close_model</code></td><td>Stops a served model and frees its resources</td></tr>
-      <tr><td><code>delete_model</code></td><td>Deletes a fetched model from local storage</td></tr>
-    </table>
-    <table>
-      <tr><th>Calculations store (Isaura)</th><th></th></tr>
-      <tr><td><code>inspect_isaura_cache</code></td><td>Reports how many inputs already have stored results</td></tr>
-      <tr><td><code>read_precalculations_from_isaura</code></td><td>Retrieves stored results instead of recomputing them</td></tr>
-      <tr><td><code>write_precalculations_to_isaura</code></td><td>Stores results so they can be read back later</td></tr>
-      <tr><td><code>persist_isaura_data</code></td><td>Moves a project’s results into the shared store</td></tr>
-      <tr><td><code>remove_from_isaura</code></td><td>Removes specific inputs from a model’s stored data</td></tr>
-    </table>
   </section>
 
   <section class="part split">
@@ -71,6 +55,14 @@ poetry env use $(which python)
 poetry install</code></pre>
   </section>
 
+  <section class="part">
+    <h2>Skills for model incorporation</h2>
+    <p>Adding a model to the hub is broken into steps, and <code>ersilia-skills</code> has a skill for each one. An agent prepares the model from its paper and code, tests it and fixes what fails, can improve it, and then opens the pull request and follows it to release. The steps with a dashed border are optional.</p>
+    <figure class="figure plain">
+      <img src="img/model-incorporation-skills.png" width="3104" height="1120" alt="The model incorporation skills, in four stages. Prepare: model-incorporation-request opens the request issue, model-incorporation-metadata fills in metadata.yml, and model-incorporation-code wires the code into the template. Test: ersilia-model-test runs ersilia test; if it fails, model-fixing applies the fixes and the model is tested again. Improve, optional: model-incorporation-reproduce checks the paper's results, model-speedup makes the model faster with the same outputs, model-optimization makes it smaller with the same outputs, and model-gpu adds GPU support. Ship: model-incorporation-pr commits and opens the pull request, and model-incorporation-release follows continuous integration to release.">
+    </figure>
+  </section>
+
   <section class="part split">
     <div>
       <h2>Skills: the procedures an agent follows</h2>
@@ -84,10 +76,10 @@ bash setup.sh</code></pre>
 
   <section class="part">
     <h2>Go further</h2>
-    <ul class="links">
-      <li><a href="https://github.com/ersilia-os/ersilia-mcp">ersilia-mcp on GitHub</a></li>
-      <li><a href="https://github.com/ersilia-os/ersilia-skills">ersilia-skills on GitHub</a></li>
-      <li><a href="https://modelcontextprotocol.io">Model Context Protocol</a></li>
+    <ul class="qrs">
+      <li><img src="img/qr/ersilia-mcp.svg" alt="QR code for github.com/ersilia-os/ersilia-mcp"><span>ersilia-mcp on GitHub</span></li>
+      <li><img src="img/qr/ersilia-skills.svg" alt="QR code for github.com/ersilia-os/ersilia-skills"><span>ersilia-skills on GitHub</span></li>
+      <li><img src="img/qr/mcp.svg" alt="QR code for modelcontextprotocol.io"><span>Model Context Protocol</span></li>
     </ul>
   </section>
   
