@@ -17,6 +17,13 @@
     <h1>Compute a result once, then read it back</h1>
     <p class="lede">Isaura is the calculations store of the Ersilia Model Hub. It keeps model outputs permanently, so nobody has to run the same model on the same molecule twice.</p>
   </header>
+  <section class="part film">
+    <video controls muted playsinline preload="metadata" poster="video/store.jpg">
+      <source src="video/store.mp4" type="video/mp4">
+    </video>
+    <p>A real session: list the models with stored results in the public store, read back the results of one model for a set of molecules, and look at the output file. No model is run.</p>
+  </section>
+
   <section class="part split">
     <div>
       <h2>Why it matters</h2>
@@ -32,6 +39,9 @@
 
   <section class="part">
     <h2>From a run to the shared store</h2>
+    <figure class="figure plain">
+      <img src="img/isaura-flow.png" width="2304" height="624" alt="How data moves through Isaura. Contributors add data: they write a CSV file of model outputs to local storage (MinIO local), then push it to cloud storage (MinIO remote). Consumers use data: they pull results from cloud storage to local storage, then read them back into a CSV file.">
+    </figure>
     <ol class="steps">
       <li><b>Write</b><span>Save the output of a model run in a local project.</span></li>
       <li><b>Persist</b><span>Move the project’s results into the public or the private store, following the project’s access setting.</span></li>
@@ -40,30 +50,52 @@
     </ol>
   </section>
 
-  <section class="part split">
+  <section class="part split fit-code">
     <div>
-      <h2>On the command line</h2>
+      <h2>Set up the store</h2>
       <p>Isaura has its own CLI and a Python API. The Ersilia CLI and the MCP server can both read from and write to the store, so results are reused without extra steps.</p>
-      <p>Before a long run, <code>isaura inspect</code> reports which of your molecules already have stored results.</p>
+      <p>Start a local store, list the models with stored results, and, before a long run, check which of your molecules already have results.</p>
     </div>
 <pre><code><span class="note"># start a local store</span>
 isaura engine --start
 
-<span class="note"># keep the results of a run</span>
+<span class="note"># list the models in the public cloud store</span>
+isaura catalog -pn isaura-public -r
+
+<span class="note"># check which molecules already have results</span>
+isaura inspect -m eos8a4x -pn isaura-public -r \
+  -i inputs.csv -o available.csv</code></pre>
+  </section>
+  <section class="part split fit-code">
+    <div>
+      <h2>Use the cloud store</h2>
+      <p><b>Pull</b> downloads the stored results for your molecules from the cloud into your local store.</p>
+      <p>To share your own results, <b>persist</b> them into the public or the private store, following the project’s access setting, then <b>push</b> them to the cloud. Pushing needs cloud credentials.</p>
+    </div>
+<pre><code><span class="note"># fetch public results for your molecules</span>
+isaura pull -i inputs.csv -m eos8a4x -pn isaura-public
+
+<span class="note"># share your own results</span>
+isaura persist -m eos8a4x -v v1 -pn myproject
+isaura push -m eos8a4x -v v1 -pn isaura-public</code></pre>
+  </section>
+  <section class="part split fit-code">
+    <div>
+      <h2>Write and read</h2>
+      <p><b>Write</b> keeps the output of a model run in a local project. <b>Read</b> gets the results for your molecules back as a CSV file, with no model to run.</p>
+    </div>
+<pre><code><span class="note"># keep the results of a run</span>
 isaura write -i out.csv -m eos8a4x -v v1 -pn myproject
 
 <span class="note"># read them back later</span>
-isaura read -i inputs.csv -m eos8a4x -pn myproject -o outputs.csv
-
-<span class="note"># fetch public results from the cloud</span>
-isaura pull -i inputs.csv -m eos8a4x -pn isaura-public</code></pre>
+isaura read -i inputs.csv -m eos8a4x -pn myproject -o outputs.csv</code></pre>
   </section>
 
   <section class="part">
     <h2>Go further</h2>
-    <ul class="links">
-      <li><a href="https://github.com/ersilia-os/isaura">isaura on GitHub</a></li>
-      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/developer-docs/data-storage/precalculation-store">Isaura documentation</a></li>
+    <ul class="qrs">
+      <li><img src="img/qr/isaura-github.svg" alt="QR code for github.com/ersilia-os/isaura"><span>isaura on GitHub</span></li>
+      <li><img src="img/qr/isaura-docs.svg" alt="QR code for the Isaura documentation in the Ersilia Book"><span>Isaura documentation</span></li>
     </ul>
   </section>
   
