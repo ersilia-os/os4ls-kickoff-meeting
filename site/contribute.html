@@ -18,56 +18,51 @@
     <p class="lede">Anyone can propose a model. A request starts the process; a template repository, automated tests and a release pipeline do the rest.</p>
   </header>
   <section class="part">
-    <h2>The ten steps</h2>
-    <ol class="steps">
-      <li><b>Choose a model</b><span>Check that the paper and its code can be packaged and are useful to the community.</span></li>
-      <li><b>Request</b><span>Open a model request issue on <code>ersilia-os/ersilia</code>. When a maintainer approves it, a new <code>eosXXXX</code> repository is created from the template.</span></li>
-      <li><b>Fill in metadata</b><span>Describe the model in <code>metadata.yml</code>: what it predicts, its inputs and outputs, the publication and the licence.</span></li>
-      <li><b>Add code</b><span>Wrap the original code in <code>main.py</code>, list dependencies in <code>install.yml</code>, and declare the output columns and example files.</span></li>
-      <li><b>Record training data</b><span>Store checkpoints and training data in S3 with <code>eosvc</code>.</span></li>
-      <li><b>Test</b><span>Run <code>ersilia test --shallow</code> on the local repository.</span></li>
-      <li><b>Reproduce</b><span>Reproduce the key metrics or outputs reported in the paper.</span></li>
-      <li><b>Optimize</b><span>Make the model faster and lighter where possible.</span></li>
-      <li><b>Open a pull request</b><span>The same shallow test runs automatically on every pull request.</span></li>
-      <li><b>Release</b><span>On merge, the pipeline uploads the model, builds and tests its Docker image, tags version 1.0.0 and marks the model as ready in the catalog.</span></li>
-    </ol>
+    <h2>Ten steps to model incorporation</h2>
+    <figure class="figure">
+      <p class="flow-head"><span>Step</span><span>Agent skill</span></p>
+      <ol class="flow">
+        <li><b>Choose a model</b><span>Useful to the community and possible to package.</span><code>paper-to-model-assessment</code></li>
+        <li><b>Request</b><span>Open an issue. On approval, an <code>eosXXXX</code> repository is created.</span><code>model-incorporation-request</code></li>
+        <li><b>Fill in metadata</b><span>Describe the model in <code>metadata.yml</code>.</span><code>model-incorporation-metadata</code></li>
+        <li><b>Add code</b><span>Wrap the original code in <code>main.py</code>.</span><code>model-incorporation-code</code></li>
+        <li><b>Record training data</b><span>Store checkpoints and training data with <code>eosvc</code>.</span><code>model-incorporation-code</code></li>
+        <li><b>Test</b><span>Run <code>ersilia test --shallow</code>.</span><code>ersilia-model-test</code></li>
+        <li><b>Reproduce</b><span>Match the results reported in the paper.</span><code>model-incorporation-reproduce</code></li>
+        <li><b>Optimize</b><span>Make the model faster and lighter.</span><code>model-optimization</code></li>
+        <li><b>Open a pull request</b><span>The same test runs automatically.</span><code>model-incorporation-pr</code></li>
+        <li><b>Release</b><span>Docker image built, version 1.0.0 tagged, model listed in the catalog.</span><code>model-incorporation-release</code></li>
+      </ol>
+    </figure>
   </section>
 
   <section class="part">
-    <h2>What a model repository contains</h2>
-    <table>
-      <tr><th>File</th><th>What it holds</th></tr>
-      <tr><td><code>metadata.yml</code></td><td>The description that appears in the catalog</td></tr>
-      <tr><td><code>install.yml</code></td><td>Python version and dependencies</td></tr>
-      <tr><td><code>model/framework/code/main.py</code></td><td>The code that reads molecules and writes predictions</td></tr>
-      <tr><td><code>model/framework/run.sh</code></td><td>The single entry point every model shares</td></tr>
-      <tr><td><code>model/framework/columns/run_columns.csv</code></td><td>Name, type and meaning of each output column</td></tr>
-      <tr><td><code>model/framework/examples/</code></td><td>An example input and the output it must produce</td></tr>
-      <tr><td><code>model/checkpoints/</code></td><td>Model weights</td></tr>
-    </table>
-  </section>
-
-  <section class="part">
-    <h2>With an AI agent</h2>
-    <p>Most steps have a matching skill in <code>ersilia-skills</code>. An agent does the work and a person reviews it before anything is published.</p>
-    <table>
-      <tr><th>Skill</th><th>What it does</th></tr>
-      <tr><td><code>model-incorporation-request</code></td><td>Opens the model request issue from the paper and its code</td></tr>
-      <tr><td><code>model-incorporation-metadata</code></td><td>Fills in <code>metadata.yml</code> from the publication and the source code</td></tr>
-      <tr><td><code>model-incorporation-code</code></td><td>Integrates the original model code into the template repository</td></tr>
-      <tr><td><code>model-incorporation-reproduce</code></td><td>Reproduces the paper’s key metrics or outputs</td></tr>
-      <tr><td><code>model-incorporation-pr</code></td><td>Opens the pull request after explicit approval</td></tr>
-      <tr><td><code>model-incorporation-release</code></td><td>Checks the release, the Docker image and the catalog entry after the merge</td></tr>
-    </table>
+    <h2>Anatomy of a model repository</h2>
+    <figure class="figure artifact">
+      <svg class="dia" viewBox="0 0 264 264" role="img" aria-label="The Ersilia Model Artifact: code, checkpoints, dependencies and metadata">
+        <circle cx="132" cy="132" r="132" fill="#6c5ce7"/>
+        <g stroke="#6c5ce7" stroke-width="2">
+          <path d="M132 132L44 132A88 88 0 0 1 132 44Z" fill="#fcbf49"/>
+          <path d="M132 132L132 44A88 88 0 0 1 220 132Z" fill="#457b9d"/>
+          <path d="M132 132L132 220A88 88 0 0 1 44 132Z" fill="#f4845f"/>
+          <path d="M132 132L220 132A88 88 0 0 1 132 220Z" fill="#e63946"/>
+        </g>
+        <path id="artifact-arc" d="M28 132A104 104 0 0 1 236 132" fill="none"/>
+        <text class="ring"><textPath href="#artifact-arc" startOffset="50%" text-anchor="middle">Ersilia Model Artifact</textPath></text>
+      </svg>
+      <ul class="parts">
+        <li style="--dot:#fcbf49"><b>Code</b><span>Reads molecules, writes predictions.</span><code>model/framework/</code></li>
+        <li style="--dot:#457b9d"><b>Checkpoints</b><span>Model weights.</span><code>model/checkpoints/</code></li>
+        <li style="--dot:#f4845f"><b>Dependencies</b><span>Python version and packages.</span><code>install.yml</code></li>
+        <li style="--dot:#e63946"><b>Metadata</b><span>The description shown in the catalog.</span><code>metadata.yml</code></li>
+      </ul>
+    </figure>
   </section>
 
   <section class="part">
     <h2>Go further</h2>
-    <ul class="links">
-      <li><a href="https://github.com/ersilia-os/ersilia/issues/new?assignees=&labels=new-model&template=model_request.yml">Request a model</a></li>
-      <li><a href="https://github.com/ersilia-os/eos-template">The model template</a></li>
-      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution">Contribution guide</a></li>
-      <li><a href="https://ersilia.gitbook.io/ersilia-book/ersilia-model-hub/model-contribution/model-incorporation-workflow">The workflow, step by step</a></li>
+    <ul class="qrs">
+      <li><img src="img/qr/contribution-guide.svg" alt="QR code for the model contribution guide in the Ersilia Book"><span>Contribution guide</span></li>
     </ul>
   </section>
   
