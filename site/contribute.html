@@ -18,8 +18,7 @@
     <p class="lede">Anyone can propose a model. A request starts the process; a template repository, automated tests and a release pipeline do the rest.</p>
   </header>
   <section class="part">
-    <h2>The ten steps</h2>
-    <p>Each step has a matching agent skill. The agent does the work and a person reviews it before anything is published.</p>
+    <h2>Ten steps to model incorporation</h2>
     <figure class="figure">
       <p class="flow-head"><span>Step</span><span>Agent skill</span></p>
       <ol class="flow">
@@ -39,36 +38,24 @@
 
   <section class="part">
     <h2>What a model repository contains</h2>
-    <figure class="figure">
-      <svg class="dia artifact" viewBox="0 0 1000 400" role="img" aria-labelledby="artifact-title artifact-desc">
-        <title id="artifact-title">The Ersilia Model Artifact</title>
-        <desc id="artifact-desc">A model repository holds four things. Code: model/framework/ holds the code that reads molecules and writes predictions. Checkpoints: model/checkpoints/ holds the model weights. Dependencies: install.yml lists the Python version and dependencies. Metadata: metadata.yml is the description that appears in the catalog.</desc>
-        <circle cx="500" cy="200" r="132" fill="#6c5ce7"/>
+    <figure class="figure artifact">
+      <svg class="dia" viewBox="0 0 264 264" role="img" aria-label="The Ersilia Model Artifact: code, checkpoints, dependencies and metadata">
+        <circle cx="132" cy="132" r="132" fill="#6c5ce7"/>
         <g stroke="#6c5ce7" stroke-width="2">
-          <path d="M500 200L412.0 200A88 88 0 0 1 500.0 112Z" fill="#fcbf49"/>
-          <path d="M500 200L500.0 112A88 88 0 0 1 588.0 200Z" fill="#457b9d"/>
-          <path d="M500 200L500.0 288A88 88 0 0 1 412.0 200Z" fill="#f4845f"/>
-          <path d="M500 200L588.0 200A88 88 0 0 1 500.0 288Z" fill="#e63946"/>
+          <path d="M132 132L44 132A88 88 0 0 1 132 44Z" fill="#fcbf49"/>
+          <path d="M132 132L132 44A88 88 0 0 1 220 132Z" fill="#457b9d"/>
+          <path d="M132 132L132 220A88 88 0 0 1 44 132Z" fill="#f4845f"/>
+          <path d="M132 132L220 132A88 88 0 0 1 132 220Z" fill="#e63946"/>
         </g>
-        <path id="artifact-arc" d="M396 200A104 104 0 0 1 604 200" fill="none"/>
+        <path id="artifact-arc" d="M28 132A104 104 0 0 1 236 132" fill="none"/>
         <text class="ring"><textPath href="#artifact-arc" startOffset="50%" text-anchor="middle">Ersilia Model Artifact</textPath></text>
-        <circle cx="27" cy="80" r="7" fill="#fcbf49"/>
-        <text class="t" x="46" y="86">Code</text>
-        <text class="f" x="46" y="118">model/framework/</text>
-        <text class="s" x="46" y="137">Reads molecules, writes predictions</text>
-        <circle cx="27" cy="270" r="7" fill="#f4845f"/>
-        <text class="t" x="46" y="276">Dependencies</text>
-        <text class="f" x="46" y="308">install.yml</text>
-        <text class="s" x="46" y="327">Python version and packages</text>
-        <circle cx="697" cy="80" r="7" fill="#457b9d"/>
-        <text class="t" x="716" y="86">Checkpoints</text>
-        <text class="f" x="716" y="118">model/checkpoints/</text>
-        <text class="s" x="716" y="137">Model weights</text>
-        <circle cx="697" cy="270" r="7" fill="#e63946"/>
-        <text class="t" x="716" y="276">Metadata</text>
-        <text class="f" x="716" y="308">metadata.yml</text>
-        <text class="s" x="716" y="327">The description shown in the catalog</text>
       </svg>
+      <ul class="parts">
+        <li style="--dot:#fcbf49"><b>Code</b><span>Reads molecules, writes predictions.</span><code>model/framework/</code></li>
+        <li style="--dot:#457b9d"><b>Checkpoints</b><span>Model weights.</span><code>model/checkpoints/</code></li>
+        <li style="--dot:#f4845f"><b>Dependencies</b><span>Python version and packages.</span><code>install.yml</code></li>
+        <li style="--dot:#e63946"><b>Metadata</b><span>The description shown in the catalog.</span><code>metadata.yml</code></li>
+      </ul>
     </figure>
   </section>
 
