@@ -238,9 +238,61 @@ td + td { color: var(--mute); }
 .dia .h { font-size: 13.5px; fill: var(--mute); }
 .dia .t { font-size: 17px; font-weight: 500; }
 .dia .s { font-size: 13.5px; fill: var(--mute); }
+.dia .f { font-family: var(--code); font-size: 13px; }
+.dia .ring { font-size: 19px; font-weight: 500; fill: #fff; letter-spacing: 0.01em; }
 .dia .flow { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .dia marker path { fill: var(--ink); }
 .dia .feed { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+
+/* Vertical flow of numbered steps, drawn inside a figure tile. */
+.flow-head { display: flex; justify-content: space-between; margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--mute); max-width: none; }
+.flow { list-style: none; counter-reset: flow; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+.flow li {
+  counter-increment: flow;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.1rem minmax(9rem, 13rem) 1fr auto;
+  gap: 0 1.1rem;
+  align-items: center;
+  min-height: 3.4rem;
+  margin: 0 !important;
+}
+.flow li::before {
+  content: counter(flow);
+  position: relative;
+  z-index: 1;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--code);
+  font-size: 0.85rem;
+}
+.flow li:last-child::before { background: var(--accent); color: var(--ink); }
+.flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.05rem - 1px);
+  top: 50%;
+  bottom: -50%;
+  width: 2px;
+  background: var(--ink);
+}
+.flow b { font-weight: 500; font-size: 1.05rem; }
+.flow span { color: var(--mute); font-size: 0.95rem; }
+.flow span code { background: #fff; }
+.flow li > code { background: #fff; border-radius: 999px; padding: 0.35em 0.9em; font-size: 0.8rem; }
+@media (max-width: 52rem) {
+  .flow-head span:last-child { display: none; }
+  .flow li { grid-template-columns: 2.1rem 1fr; padding: 0.7rem 0; align-items: start; }
+  .flow li > * { grid-column: 2; }
+  .flow li::before { grid-row: 1 / span 3; }
+  .flow li > code { justify-self: start; margin-top: 0.4rem; white-space: normal; }
+  .flow li:not(:last-child)::after { top: 1.75rem; bottom: -1.75rem; }
+}
 
 .links { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: none !important; }
 .links li { margin: 0 !important; }
