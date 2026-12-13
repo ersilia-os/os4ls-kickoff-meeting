@@ -14,8 +14,8 @@
 
 <main class="page">
   <header>
-    <h1>Let an agent run the models</h1>
-    <p class="lede">An AI agent can work with the hub on your behalf. <code>ersilia-mcp</code>, a Model Context Protocol server, gives it the same abilities as the CLI: search the hub, fetch a model, run it and store the results. <code>ersilia-skills</code> teaches it how Ersilia does things.</p>
+    <h1>Run Ersilia models with an AI agent</h1>
+    <p class="lede">With <code>ersilia-mcp</code>, an agent runs the models. With <code>ersilia-skills</code>, it follows our procedures.</p>
   </header>
   <section class="part film">
     <video controls muted playsinline preload="metadata" poster="video/agents.jpg">
@@ -25,8 +25,8 @@
 
   <section class="part split">
     <div>
-      <h2>What a request looks like</h2>
-      <p>You ask a question in plain language. The agent decides which model fits, then calls the tools in order. This is the typical sequence.</p>
+      <h2>A request</h2>
+      <p>Ask in plain language. The agent picks a model and runs it.</p>
     </div>
 <pre><code><span class="you">Which of the molecules in hits.csv are likely
 to be active against E. coli?</span>
@@ -41,8 +41,7 @@ close_model       <span class="note">stop it and free resources</span></code></p
   <section class="part split">
     <div>
       <h2>Set up the MCP server</h2>
-      <p>The server runs on your own machine and talks to the agent over standard input and output. It needs conda, Docker and git.</p>
-      <p>It has been tested mainly with Claude Code, and works with any client that supports local MCP servers. The repository includes setup guides for Claude Code and Gemini.</p>
+      <p>The server runs on your own machine. It needs conda, Docker and git.</p>
     </div>
 <pre><code>git clone git@github.com:ersilia-os/ersilia-mcp.git
 cd ersilia-mcp
@@ -54,19 +53,10 @@ poetry env use $(which python)
 poetry install</code></pre>
   </section>
 
-  <section class="part">
-    <h2>Skills for model incorporation</h2>
-    <p>Adding a model to the hub is broken into steps, and <code>ersilia-skills</code> has a skill for each one. An agent prepares the model from its paper and code, tests it and fixes what fails, can improve it, and then opens the pull request and follows it to release. The steps with a dashed border are optional.</p>
-    <figure class="figure plain">
-      <img src="img/model-incorporation-skills.png" width="3104" height="1120" alt="The model incorporation skills, in four stages. Prepare: model-incorporation-request opens the request issue, model-incorporation-metadata fills in metadata.yml, and model-incorporation-code wires the code into the template. Test: ersilia-model-test runs ersilia test; if it fails, model-fixing applies the fixes and the model is tested again. Improve, optional: model-incorporation-reproduce checks the paper's results, model-speedup makes the model faster with the same outputs, model-optimization makes it smaller with the same outputs, and model-gpu adds GPU support. Ship: model-incorporation-pr commits and opens the pull request, and model-incorporation-release follows continuous integration to release.">
-    </figure>
-  </section>
-
   <section class="part split">
     <div>
-      <h2>Skills: the procedures an agent follows</h2>
-      <p>Tools let an agent run a model. Skills tell it how Ersilia does things: how to incorporate a model, review the literature, audit a set of molecules or check a repository.</p>
-      <p><code>ersilia-skills</code> is an open collection of these procedures for Claude Code.</p>
+      <h2>Set up the skills</h2>
+      <p>An open collection of procedures for Claude Code.</p>
     </div>
 <pre><code>git clone https://github.com/ersilia-os/ersilia-skills.git
 cd ersilia-skills
@@ -74,11 +64,17 @@ bash setup.sh</code></pre>
   </section>
 
   <section class="part">
+    <h2>Skills for model incorporation</h2>
+    <figure class="figure plain">
+      <img src="img/model-incorporation-skills.png" width="3104" height="1120" alt="The model incorporation skills, in four stages. Prepare: model-incorporation-request opens the request issue, model-incorporation-metadata fills in metadata.yml, and model-incorporation-code wires the code into the template. Test: ersilia-model-test runs ersilia test; if it fails, model-fixing applies the fixes and the model is tested again. Improve, optional: model-incorporation-reproduce checks the paper's results, model-speedup makes the model faster with the same outputs, model-optimization makes it smaller with the same outputs, and model-gpu adds GPU support. Ship: model-incorporation-pr commits and opens the pull request, and model-incorporation-release follows continuous integration to release.">
+    </figure>
+  </section>
+
+  <section class="part">
     <h2>Go further</h2>
     <ul class="qrs">
       <li><img src="img/qr/ersilia-mcp.svg" alt="QR code for github.com/ersilia-os/ersilia-mcp"><span>ersilia-mcp on GitHub</span></li>
       <li><img src="img/qr/ersilia-skills.svg" alt="QR code for github.com/ersilia-os/ersilia-skills"><span>ersilia-skills on GitHub</span></li>
-      <li><img src="img/qr/mcp.svg" alt="QR code for modelcontextprotocol.io"><span>Model Context Protocol</span></li>
     </ul>
   </section>
   
