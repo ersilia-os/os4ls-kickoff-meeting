@@ -1,6 +1,7 @@
-# Records site/video/cli.mp4. Needs Docker running and a conda environment named "ersilia".
+# Records the raw CLI take. Needs Docker running and a conda environment named "ersilia".
 # Run from the repository root: vhs recordings/cli.tape
-Output site/video/cli.mp4
+# Then cut the take to under 20 seconds: bash recordings/cli-cut.sh recordings/cli-raw.mp4
+Output recordings/cli-raw.mp4
 Set Shell "bash"
 Set FontFamily "Menlo"
 Set FontSize 21
