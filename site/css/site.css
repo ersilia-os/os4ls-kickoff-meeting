@@ -197,6 +197,9 @@ pre {
 .split > pre { margin-top: 0; }
 pre .note { color: #8b9095; }
 pre .you { color: var(--accent); }
+/* Syntax colours, shared with the terminal theme of the recordings. */
+pre .kw { color: var(--accent); }
+pre .str { color: #7fd49b; }
 
 .steps { list-style: none; counter-reset: step; padding: 0 !important; display: grid; max-width: none !important; }
 .steps li {

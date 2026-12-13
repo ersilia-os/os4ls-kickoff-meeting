@@ -65,10 +65,10 @@ ersilia close</code></pre>
       <h2>From Python</h2>
       <p>The same steps are available as a Python API, so a model can sit inside a notebook or a pipeline.</p>
     </div>
-<pre><code>from ersilia.api import Model
+<pre><code><span class="kw">from</span> ersilia.api <span class="kw">import</span> Model
 
-with Model("eos3b5e") as model:
-    df = model.run("input.csv")</code></pre>
+<span class="kw">with</span> Model(<span class="str">"eos4e40"</span>) <span class="kw">as</span> model:
+    df = model.run(<span class="str">"my_input.csv"</span>)</code></pre>
   </section>
 
   <section class="part">
