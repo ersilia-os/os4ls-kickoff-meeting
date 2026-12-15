@@ -18,25 +18,6 @@
     <p class="lede">Anyone can propose a model. A request starts the process; a template repository, automated tests and a release pipeline do the rest.</p>
   </header>
   <section class="part">
-    <h2>Ten steps to model incorporation</h2>
-    <figure class="figure">
-      <p class="flow-head"><span>Step</span><span>Agent skill</span></p>
-      <ol class="flow">
-        <li><b>Choose a model</b><span>Useful to the community and possible to package.</span><code>paper-to-model-assessment</code></li>
-        <li><b>Request</b><span>Open an issue. On approval, an <code>eosXXXX</code> repository is created.</span><code>model-incorporation-request</code></li>
-        <li><b>Fill in metadata</b><span>Describe the model in <code>metadata.yml</code>.</span><code>model-incorporation-metadata</code></li>
-        <li><b>Add code</b><span>Wrap the original code in <code>main.py</code>.</span><code>model-incorporation-code</code></li>
-        <li><b>Record training data</b><span>Store checkpoints and training data with <code>eosvc</code>.</span><code>model-incorporation-code</code></li>
-        <li><b>Test</b><span>Run <code>ersilia test --shallow</code>.</span><code>ersilia-model-test</code></li>
-        <li><b>Reproduce</b><span>Match the results reported in the paper.</span><code>model-incorporation-reproduce</code></li>
-        <li><b>Optimize</b><span>Make the model faster and lighter.</span><code>model-optimization</code></li>
-        <li><b>Open a pull request</b><span>The same test runs automatically.</span><code>model-incorporation-pr</code></li>
-        <li><b>Release</b><span>Docker image built, version 1.0.0 tagged, model listed in the catalog.</span><code>model-incorporation-release</code></li>
-      </ol>
-    </figure>
-  </section>
-
-  <section class="part">
     <h2>Anatomy of a model repository</h2>
     <figure class="figure artifact">
       <svg class="dia" viewBox="0 0 264 264" role="img" aria-label="The Ersilia Model Artifact: code, checkpoints, dependencies and metadata">
@@ -56,6 +37,25 @@
         <li style="--dot:#f4845f"><b>Dependencies</b><span>Python version and packages.</span><code>install.yml</code></li>
         <li style="--dot:#e63946"><b>Metadata</b><span>The description shown in the catalog.</span><code>metadata.yml</code></li>
       </ul>
+    </figure>
+  </section>
+
+  <section class="part">
+    <h2>Ten steps to model incorporation</h2>
+    <figure class="figure">
+      <p class="flow-head"><span>Step</span><span>Agent skill</span></p>
+      <ol class="flow">
+        <li><b>Choose a model</b><span>Useful to the community and possible to package.</span><code>paper-to-model-assessment</code></li>
+        <li><b>Request</b><span>Open an issue. On approval, an <code>eosXXXX</code> repository is created.</span><code>model-incorporation-request</code></li>
+        <li><b>Fill in metadata</b><span>Describe the model in <code>metadata.yml</code>.</span><code>model-incorporation-metadata</code></li>
+        <li><b>Add code</b><span>Wrap the original code in <code>main.py</code>.</span><code>model-incorporation-code</code></li>
+        <li><b>Record training data</b><span>Store checkpoints and training data with <code>eosvc</code>.</span><code>model-incorporation-code</code></li>
+        <li><b>Test</b><span>Run <code>ersilia test --shallow</code>.</span><code>ersilia-model-test</code></li>
+        <li><b>Reproduce</b><span>Match the results reported in the paper.</span><code>model-incorporation-reproduce</code></li>
+        <li><b>Optimize</b><span>Optionally, make the model faster and lighter.</span><code>model-optimization</code></li>
+        <li><b>Open a pull request</b><span>The same test runs automatically.</span><code>model-incorporation-pr</code></li>
+        <li><b>Release</b><span>Docker image built, version 1.0.0 tagged, model listed in the catalog.</span><code>model-incorporation-release</code></li>
+      </ol>
     </figure>
   </section>
 
