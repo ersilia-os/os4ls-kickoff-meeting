@@ -169,6 +169,7 @@ h1, h2, h3, p { margin: 0; }
   max-width: 18ch;
 }
 .page .lede { margin-top: 1.25rem; font-size: 1.2rem; color: var(--mute); max-width: 54ch; }
+.proto { display: inline-block; margin-bottom: 1rem; padding: .3rem .7rem; border-radius: 999px; background: #fb8f76; color: var(--ink); font-size: .85rem; font-weight: 600; }
 
 .part { margin-top: 3.5rem; }
 .part h2 { font-size: 1.45rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
